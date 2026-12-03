@@ -1,0 +1,8 @@
+services:
+  humanverify:
+    # 把 OWNER/REPO 换成你的 GitHub 用户名/仓库名（小写）
+    image: ghcr.io/OWNER/REPO:latest
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8080:8080"
