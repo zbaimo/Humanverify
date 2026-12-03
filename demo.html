@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人机验证演示</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.6 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; max-width: 420px; margin: 12vh auto; padding: 0 20px; }
+  h1 { font-size: 20px; margin: 0 0 20px; }
+  label { display: block; margin-bottom: 14px; }
+  input[type=text] { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; border: 1px solid #9ca3af; border-radius: 6px; background: transparent; color: inherit; }
+  button[type=submit] { margin-top: 16px; padding: 9px 22px; font: inherit; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+  button[disabled] { opacity: .45; cursor: not-allowed; }
+  #out { margin-top: 18px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h1>人机验证演示</h1>
+<form id="f" method="post" action="/demo/submit">
+  <label>名字
+    <input type="text" name="name" value="测试用户" required>
+  </label>
+  <div data-hv data-callback="onHV"></div>
+  <button type="submit" id="go" disabled>提交</button>
+</form>
+<div id="out"></div>
+
+<script src="/widget.js" async></script>
+<script>
+  function onHV(token) { document.getElementById('go').disabled = !token; }
+  document.getElementById('f').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var r = await fetch(this.action, { method: 'POST', body: new URLSearchParams(new FormData(this)) });
+    document.getElementById('out').textContent = await r.text();
+    HumanVerify.reset('[data-hv]'); // 令牌一次性，提交后需重新验证
+  });
+</script>
+</body>
+</html>
